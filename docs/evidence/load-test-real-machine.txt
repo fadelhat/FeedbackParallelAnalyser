@@ -1,0 +1,26 @@
+=== StressTest (api=:8081, ml=:8000) ===
+--- TEST 1: 50 concurrent requests, same requestId ---
+inference executions for the storm: 1 (want exactly 1)
+distinct response bodies:           1 (want exactly 1)
+--- TEST 2: burst 500 (concurrency 200) then check the books ---
+received=500  completed=132  rejected=368  validationErr=0  dupHits=0
+books: received(500) == accounted(500) -> BALANCED
+=== STRESS SUMMARY ===
+idempotency under retry storm: PASS
+counter consistency overload:  PASS
+
+=== LoadTest 300 @ concurrency 32 ===
+total: 300   concurrency: 32   wall: 1.59s   throughput: 189.0 req/s
+status counts: {200=300}
+latency ms  p50=51  p95=803  p99=905  max=906
+
+=== LoadTest 500 @ concurrency 100 ===
+total: 500   concurrency: 100   wall: 2.51s   throughput: 198.9 req/s
+status counts: {200=216, 429=284}
+latency ms  p50=64  p95=1759  p99=1996  max=2008
+
+=== BenchmarkCpu 200000 docs x 60 words (12-core machine) ===
+cores available: 12
+sequential: 1132 ms  (checksum 1586782)
+parallel:   180 ms  (checksum 1586782)
+speedup:    6.29x

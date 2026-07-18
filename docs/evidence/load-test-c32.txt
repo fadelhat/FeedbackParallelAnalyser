@@ -1,0 +1,6 @@
+[load] firing 300 requests, concurrency 32, at http://localhost:8080
+
+=== LOAD TEST RESULTS ===
+total: 300   concurrency: 32   wall: 3.40s   throughput: 88.3 req/s
+status counts: {200=300}
+latency ms  p50=279  p95=771  p99=892  max=1024

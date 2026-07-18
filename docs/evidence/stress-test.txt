@@ -1,0 +1,10 @@
+--- TEST 1: 50 concurrent requests, same requestId ---
+inference executions for the storm: 1 (want exactly 1)
+distinct response bodies:           1 (want exactly 1)
+--- TEST 2: burst 500 (concurrency 200) then check the books ---
+received=500  completed=98  rejected=402  validationErr=0  dupHits=0
+books: received(500) == accounted(500) -> BALANCED
+
+=== STRESS SUMMARY ===
+idempotency under retry storm: PASS
+counter consistency overload:  PASS

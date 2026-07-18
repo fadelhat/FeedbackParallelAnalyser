@@ -1,0 +1,34 @@
+================ EVIDENCE: SUCCESSFUL REQUEST (id=demo-success-1) ================
+--- Java API log ---
+[api][demo-success-1] stage=validate
+[api][demo-success-1] -> ML /infer
+[api][demo-success-1] <- ML 200
+[api][demo-success-1] stage=store label=positive source=ml-service latencyMs=204
+--- Python ML log ---
+[ml][demo-success-1] infer#1 label=positive score=1.0
+
+================ EVIDENCE: FAILED -> FALLBACK (id=demo-timeout-1, injected 2s delay) ================
+--- Java API log ---
+[api][demo-timeout-1] stage=validate
+[api][demo-timeout-1] -> ML /infer
+[api][demo-timeout-1] ML FAILED (HttpTimeoutException: request timed out) -> fallback-local
+[api][demo-timeout-1] stage=store label=positive source=fallback-local latencyMs=810
+--- Python ML log ---
+[ml][demo-timeout-1] CHAOS slow: sleeping 2s
+[ml][demo-timeout-1] infer#2 label=positive score=0.667
+
+================ EVIDENCE: ML DEAD -> FALLBACK (id=demo-mldead-1, process killed) ================
+--- Java API log ---
+[api][demo-mldead-1] stage=validate
+[api][demo-mldead-1] -> ML /infer
+[api][demo-mldead-1] ML FAILED (ClosedChannelException) -> fallback-local
+[api][demo-mldead-1] stage=store label=positive source=fallback-local latencyMs=5
+
+================ EVIDENCE: RECOVERY (id=demo-recovered-1, ML restarted) ================
+--- Java API log ---
+[api][demo-recovered-1] stage=validate
+[api][demo-recovered-1] -> ML /infer
+[api][demo-recovered-1] <- ML 200
+[api][demo-recovered-1] stage=store label=positive source=ml-service latencyMs=28
+--- Python ML log (restarted instance) ---
+[ml][demo-recovered-1] infer#1 label=positive score=1.0

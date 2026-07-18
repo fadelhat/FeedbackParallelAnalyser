@@ -1,0 +1,9 @@
+cores available: 1
+corpus: 200,000 docs x 60 words
+
+=== CPU BENCHMARK (sequential vs parallel) ===
+sequential: 1038 ms  (checksum 1586782)
+parallel:   1052 ms  (checksum 1586782)
+speedup:    0.99x   (warmup checksum 476046)
+(expected ~= core count for this embarrassingly parallel CPU task;
+ ~1x or below on a single core - parallelism has overhead, no free lunch)

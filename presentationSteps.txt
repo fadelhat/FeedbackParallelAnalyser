@@ -1,0 +1,24 @@
+To run the project: open 3 PowerShell tabs, named python, java, and command, all starting in C:\ml-pipeline.
+In tab python, run:
+
+powershellcd C:\ml-pipeline\ml-service
+python app.py
+
+Wait until you see [ml] up on :8000. Leave this tab alone — don't type anything else here.
+
+In tab java, run:
+
+powershellcd C:\ml-pipeline
+Get-ChildItem -Recurse src/main/java -Filter *.java | ForEach-Object FullName | Set-Content sources.txt
+javac -d build/classes "@sources.txt"
+$env:API_PORT="8081"
+java -cp build/classes com.ulfg.mlpipeline.App
+
+Wait until you see [api] up on :8081 .... Leave this tab alone too.
+
+In tab command, run:
+
+powershellcd C:\ml-pipeline
+powershell -ExecutionPolicy Bypass -File .\scripts\demo.ps1
+
+This runs the full demo (health checks, happy path, idempotency, validation error, metrics, two failure injections with fallback, recovery, final metrics).
